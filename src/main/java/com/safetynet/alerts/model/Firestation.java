@@ -9,7 +9,11 @@ public class Firestation {
     private String station;
 
 
-    public String getAddress() { 
+    public Firestation() {
+		// TODO Auto-generated constructor stub
+	}
+
+	public String getAddress() { 
         return address; 
     }
 

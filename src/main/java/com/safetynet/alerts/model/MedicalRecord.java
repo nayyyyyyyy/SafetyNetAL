@@ -28,4 +28,12 @@ public class MedicalRecord {
 
     public List<String> getAllergies() { return allergies; }
     public void setAllergies(List<String> allergies) { this.allergies = allergies; }
+	public int getAge() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+	public Object getMedicalRecords() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

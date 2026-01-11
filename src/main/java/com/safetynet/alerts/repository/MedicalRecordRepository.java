@@ -40,4 +40,9 @@ public class MedicalRecordRepository {
                         && r.getLastName().equalsIgnoreCase(lastName)
         );
     }
+
+	public MedicalRecord findByFirstNameAndLastName(String firstName, String lastName) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

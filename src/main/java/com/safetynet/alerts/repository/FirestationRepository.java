@@ -1,10 +1,10 @@
 package com.safetynet.alerts.repository;
 
 import com.safetynet.alerts.model.Firestation;
-import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.stereotype.Repository;
 
 @Repository
 public class FirestationRepository {
@@ -16,7 +16,7 @@ public class FirestationRepository {
     }
 
     public void add(Firestation firestation) {
-        dataLoader.getFirestation().add(firestation);
+        dataLoader.getFirestations().add(firestation);
     }
 
     public boolean update(Firestation updated) {
@@ -34,5 +34,16 @@ public class FirestationRepository {
             f -> f.getAddress().equalsIgnoreCase(address)
         );
     }
+
+	public List<String> findAddressesByStation(int stationNumber) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public int findStationByAddress(String address) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
 }
 

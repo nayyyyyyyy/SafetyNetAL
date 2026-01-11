@@ -3,6 +3,7 @@ package com.safetynet.alerts.repository;
 import com.safetynet.alerts.model.Person;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 @Repository
@@ -42,3 +43,42 @@ public class PersonRepository {
                         && p.getLastName().equalsIgnoreCase(lastName)
         );
     }
+
+	public Collection<String> findAll() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public List<Person> findAddressesByStation(List<String> addresses) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public List<Person> findByAddresses(List<String> addresses) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public List<Person> findByAddresses(String address) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public List<Person> findByAddress(String address) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public List<Person> findByLastName(String lastName) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Collection<String> findByCity(String city) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+}
+
+

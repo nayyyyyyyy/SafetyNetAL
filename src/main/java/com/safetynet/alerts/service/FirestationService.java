@@ -2,6 +2,7 @@ package com.safetynet.alerts.service;
 
 import com.safetynet.alerts.model.Firestation;
 import com.safetynet.alerts.repository.FirestationRepository;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -31,4 +32,7 @@ public class FirestationService {
         logger.debug("Suppression de la caserne : {}", address);
         return repository.delete(address);
     }
+    
 }
+
+

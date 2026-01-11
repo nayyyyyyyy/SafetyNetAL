@@ -10,6 +10,7 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -19,6 +20,10 @@ public class DataLoaderRepository {
     private final PersonRepository personRepository;
     private final FirestationRepository firestationRepository;
     private final MedicalRecordRepository medicalRecordRepository;
+
+    private List<Person> persons = new ArrayList<>();
+    private List<Firestation> firestations = new ArrayList<>();
+    private List<MedicalRecord> medicalRecords = new ArrayList<>();
 
     public DataLoaderRepository(
             PersonRepository personRepository,
@@ -38,18 +43,26 @@ public class DataLoaderRepository {
 
             JsonNode root = mapper.readTree(is);
 
-            List<Person> persons = Arrays.asList(mapper.treeToValue(root.get("person"), Person[].class));
-            List<Firestation> firestations = Arrays.asList(mapper.treeToValue(root.get("firestations"), Firestation[].class));
-            List<MedicalRecord> medicalRecords = Arrays.asList(mapper.treeToValue(root.get("medicalrecords"), MedicalRecord[].class));
+            persons = Arrays.asList(mapper.treeToValue(root.get("persons"), Person[].class));
+            firestations = Arrays.asList(mapper.treeToValue(root.get("firestations"), Firestation[].class));
+            medicalRecords = Arrays.asList(mapper.treeToValue(root.get("medicalrecords"), MedicalRecord[].class));
 
-            personRepository.add(persons);
-            firestationRepository.add(firestations);
-            medicalRecordRepository.add(medicalRecords);
-
-            System.out.println("✅ Données chargées et réparties dans les repositories !");
+            System.out.println("✅ Données chargées dans le DataLoaderRepository !");
         } catch (Exception e) {
             System.err.println("❌ Erreur lors du chargement des données : " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    public List<Person> getPersons() {
+        return persons;
+    }
+
+    public List<Firestation> getFirestations() {
+        return firestations;
+    }
+
+    public List<MedicalRecord> getMedicalRecords() {
+        return medicalRecords;
     }
 }

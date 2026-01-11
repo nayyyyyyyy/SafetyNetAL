@@ -31,4 +31,6 @@ public class PersonService {
         logger.debug("Suppression de la personne : {} {}", firstName, lastName);
         return repository.delete(firstName, lastName);
     }
+    
+
 }
